@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChronoCraft Watches | Premium Timepieces</title>
+  <meta name="description" content="Shop premium watches with 2-year warranty, free shipping, and 24/7 support. Limited-time launch offers—buy now!" />
+  <meta name="keywords" content="watch store, premium watches, luxury watches, affordable watches, smartwatch, chronograph" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23000'/><path d='M50 18a32 32 0 1032 32A32 32 0 0050 18zm0 8a24 24 0 11-24 24A24 24 0 0150 26zm1 6a2 2 0 00-2 2v16l-10 6a2 2 0 002 3.46l12-7.2A2 2 0 0054 54V34a2 2 0 00-2-2z' fill='%23fff'/></svg>">
+  <style>
+    :root{
+      --bg:#0b0c10; --card:#12151a; --muted:#98a2b3; --text:#e5e7eb; --accent:#7c3aed; --accent-2:#22d3ee; --success:#22c55e; --warning:#f59e0b;
+      --ring: 0 0 0 8px rgb(124 58 237 / .15);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;background:linear-gradient(180deg,#0b0c10 0%,#0e1116 60%,#0b0c10 100%);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#0b0c10;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .nav .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .nav .brand .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--accent-2))}
+    .nav a.button{padding:10px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+    .button.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#0b0c10;font-weight:700;border:0}
+    .button{display:inline-block;padding:12px 18px;border-radius:12px;transition:.2s ease;cursor:pointer}
+    .button:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,58,237,.22)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:.2em 0 .4em;font-weight:900}
+    .hero p{font-size:clamp(16px,2vw,18px);color:var(--muted);max-width:60ch}
+    .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .hero-card{position:relative;background:radial-gradient(1200px 400px at 10% -20%,rgba(124,58,237,.35),transparent 40%),var(--card);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:28px;overflow:hidden}
+    .glow{position:absolute;inset:auto -40% -40% auto;width:380px;height:380px;background:radial-gradient(closest-side,rgba(34,211,238,.35),transparent);filter:blur(40px);opacity:.7}
+    .watch-mock{aspect-ratio:1/1;border-radius:24px;background:linear-gradient(145deg,#1b1f29,#0f1219);display:grid;place-items:center;border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+    .watch-svg{width:72%;opacity:.95}
+
+    /* Trust bar */
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+    .trust .pill{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);padding:12px 14px;border-radius:14px;text-align:center;font-size:14px}
+
+    /* Products */
+    .section{padding:24px 0}
+    .section h2{font-size:clamp(24px,3.5vw,36px);margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+    .card .media{padding:16px;background:linear-gradient(145deg,#0f131a,#151922)}
+    .price{display:flex;align-items:center;gap:10px;margin:10px 0}
+    .price .now{font-size:22px;font-weight:800}
+    .price .was{color:var(--muted);text-decoration:line-through}
+    .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
+
+    /* Social proof */
+    .ratings{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .stars{letter-spacing:2px}
+
+    /* Testimonials */
+    .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:18px;padding:18px}
+
+    /* CTA banner */
+    .cta-banner{margin:36px 0;padding:24px;border:1px dashed rgba(124,58,237,.5);background:linear-gradient(120deg,rgba(124,58,237,.1),rgba(34,211,238,.08));border-radius:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+
+    /* Footer */
+    footer{margin-top:40px;border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr 1fr}
+      .testis{grid-template-columns:1fr 1fr}
+      .trust{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
+      .testis{grid-template-columns:1fr}
+    }
+
+    /* Simple animations */
+    .fade-in{opacity:0;transform:translateY(8px);animation:fade .8s .1s forwards}
+    @keyframes fade{to{opacity:1;transform:none}}
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.6)}70%{box-shadow:0 0 0 12px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"ChronoCraft Watches",
+    "url":"https://example.com",
+    "potentialAction":{"@type":"SearchAction","target":"https://example.com/?q={search_term_string}","query-input":"required name=search_term_string"}
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⌚</div>
+        <span>ChronoCraft</span>
+      </div>
+      <nav style="display:flex;gap:10px;align-items:center">
+        <a href="#products" class="button">Watches</a>
+        <a href="#why" class="button">Why Us</a>
+        <a href="#contact" class="button">Contact</a>
+        <a href="#offers" class="button primary pulse">Shop Offers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="fade-in">
+        <span class="badge">New Launch • Up to 40% OFF</span>
+        <h1>Timeless Design. Modern Precision.</h1>
+        <p>Discover premium watches crafted with surgical‑grade steel, sapphire glass, and Swiss‑movement accuracy. Free shipping, 2‑year international warranty, and 24/7 support.</p>
+        <div class="cta">
+          <a href="#products" class="button primary">Shop Bestsellers</a>
+          <a href="https://wa.me/919999999999?text=Hi%20ChronoCraft%2C%20I%27m%20interested%20in%20your%20watches" class="button" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <div class="ratings">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <span class="muted">4.8/5 from 2,300+ buyers</span>
+        </div>
+        <div class="trust">
+          <div class="pill">🚚 Free Express Shipping</div>
+          <div class="pill">🛡️ 2‑Year Warranty</div>
+          <div class="pill">🔁 15‑Day Returns</div>
+          <div class="pill">💬 24/7 Support</div>
+        </div>
+      </div>
+      <div class="hero-card fade-in" style="animation-delay:.15s">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="watch-mock">
+          <!-- Simple inline SVG watch illustration -->
+          <svg class="watch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Premium watch">
+            <defs>
+              <radialGradient id="g" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#2dd4bf"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </radialGradient>
+            </defs>
+            <rect x="80" y="10" width="40" height="40" rx="8" fill="#1f2430" stroke="#3b3f4a"/>
+            <circle cx="100" cy="100" r="72" fill="#0b0e15" stroke="#3b3f4a" stroke-width="2"/>
+            <circle cx="100" cy="100" r="60" fill="#111827" stroke="#2a2f3a"/>
+            <circle cx="100" cy="100" r="4" fill="#e5e7eb"/>
+            <line x1="100" y1="100" x2="100" y2="52" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="140" y2="100" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+            <rect x="80" y="150" width="40" height="40" rx="8" fill="#1f2430" stroke="#3b3f4a"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <h2>Bestselling Collections</h2>
+      <p class="muted">Hand‑picked timepieces with premium materials and limited‑time launch pricing.</p>
+      <div class="grid" id="product-grid">
+        <!-- Product Card Template Instances -->
+        <article class="card">
+          <div class="media">
+            <div class="watch-mock" style="aspect-ratio:4/3">
+              <svg class="watch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="72" fill="#10131a" stroke="#2b3140"/>
+                <circle cx="100" cy="100" r="62" fill="#0e1117"/>
+                <path d="M100 40 a60 60 0 1 0 0 .1" fill="none" stroke="#7c3aed" stroke-width="4"/>
+                <line x1="100" y1="100" x2="130" y2="70" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <h3>ChronoCraft Aero</h3>
+            <p class="muted">Sapphire glass • 10 ATM • Steel</p>
+            <div class="price"><span class="now">₹6,499</span> <span class="was">₹10,999</span> <span class="chip">-41%</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="button primary" href="https://wa.me/919999999999?text=I'm%20interested%20in%20ChronoCraft%20Aero" target="_blank" rel="noopener">Buy on WhatsApp</a>
+              <button class="button" data-add="Aero">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <div class="watch-mock" style="aspect-ratio:4/3">
+              <svg class="watch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="70" fill="#0d1117" stroke="#2b3140"/>
+                <rect x="86" y="28" width="28" height="24" rx="6" fill="#1c2230"/>
+                <rect x="86" y="148" width="28" height="24" rx="6" fill="#1c2230"/>
+                <circle cx="100" cy="100" r="56" fill="#111827"/>
+                <line x1="100" y1="100" x2="65" y2="90" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="120" y2="135" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <h3>Midnight Classic</h3>
+            <p class="muted">Minimal dial • Leather strap</p>
+            <div class="price"><span class="now">₹4,999</span> <span class="was">₹7,499</span> <span class="chip">-33%</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="button primary" href="https://wa.me/919999999999?text=I'm%20interested%20in%20Midnight%20Classic" target="_blank" rel="noopener">Buy on WhatsApp</a>
+              <button class="button" data-add="Midnight Classic">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <div class="watch-mock" style="aspect-ratio:4/3">
+              <svg class="watch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="72" fill="#0e1117" stroke="#2b3140"/>
+                <circle cx="100" cy="100" r="58" fill="#121826"/>
+                <path d="M100 45 L115 100 L100 115 L85 100 Z" fill="#22d3ee"/>
+                <circle cx="100" cy="100" r="6" fill="#e5e7eb"/>
+              </svg>
+            </div>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <h3>Sport Pro X</h3>
+            <p class="muted">Chronograph • 100m water‑resistant</p>
+            <div class="price"><span class="now">₹7,499</span> <span class="was">₹12,999</span> <span class="chip">-42%</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="button primary" href="https://wa.me/919999999999?text=I'm%20interested%20in%20Sport%20Pro%20X" target="_blank" rel="noopener">Buy on WhatsApp</a>
+              <button class="button" data-add="Sport Pro X">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why" class="section">
+      <h2>Why Choose ChronoCraft?</h2>
+      <div class="grid">
+        <div class="quote">
+          <strong>Premium Materials</strong>
+          <p class="muted">Surgical‑grade 316L steel, sapphire crystal, and high‑precision movements.</p>
+        </div>
+        <div class="quote">
+          <strong>Fair Prices</strong>
+          <p class="muted">Direct‑to‑consumer pricing—no middlemen, no inflated markups.</p>
+        </div>
+        <div class="quote">
+          <strong>Customer‑First</strong>
+          <p class="muted">15‑day returns, doorstep pickup, and 24/7 human support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <h2>Loved by 2,300+ Customers</h2>
+      <div class="testis">
+        <div class="quote">“Fantastic build quality and super fast delivery. The Aero looks stunning!” — <em>Abinaya S.</em></div>
+        <div class="quote">“The dial clarity and strap comfort are top‑notch. Worth every rupee.” — <em>Rahul V.</em></div>
+        <div class="quote">“Great support team. Exchanged a size in 2 days without any hassle.” — <em>Priya M.</em></div>
+      </div>
+    </section>
+
+    <!-- Offer CTA -->
+    <section id="offers" class="cta-banner">
+      <div>
+        <h3 style="margin:0 0 8px">Launch Week: Extra 10% OFF + Free Strap</h3>
+        <p class="muted" style="margin:0">Use code <strong>LAUNCH10</strong> at checkout. Limited to first 200 orders.</p>
+      </div>
+      <a class="button primary" href="#products">Grab the Offer</a>
+    </section>
+
+    <!-- Contact / Lead Form -->
+    <section id="contact" class="section">
+      <h2>Contact & Quick Order</h2>
+      <p class="muted">Prefer talking to a human? Message us on WhatsApp or send a quick order request—our team replies within minutes during business hours.</p>
+      <div class="grid">
+        <form id="lead-form" class="card" style="padding:16px">
+          <label>Name<br><input type="text" name="name" required placeholder="Your full name" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f1217;color:var(--text)"></label>
+          <div style="height:10px"></div>
+          <label>Phone / WhatsApp<br><input type="tel" name="phone" required placeholder="+91 9xxxxxxxxx" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f1217;color:var(--text)"></label>
+          <div style="height:10px"></div>
+          <label>Message<br><textarea name="msg" rows="3" placeholder="I want the Aero in black…" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0f1217;color:var(--text)"></textarea></label>
+          <div style="height:12px"></div>
+          <button class="button primary" type="submit">Send Request</button>
+          <p id="lead-status" class="muted" style="margin-top:10px"></p>
+        </form>
+        <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+          <h3>Need Help Deciding?</h3>
+          <p class="muted">Chat with our specialists for sizing, strap choices, gifting, or bulk orders.</p>
+          <a class="button" href="https://wa.me/919999999999?text=Hi%20ChronoCraft%2C%20I%20need%20help%20choosing%20a%20watch" target="_blank" rel="noopener">WhatsApp Now</a>
+          <a class="button" href="mailto:support@chronocraft.store?subject=Order%20Query&body=Hi%20ChronoCraft%2C" >Email Us</a>
+          <div class="quote"><strong>Business Hours:</strong><br><span class="muted">Mon–Sat, 9:30 AM – 7:30 PM IST</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div>© <span id="year"></span> ChronoCraft Watches. All rights reserved.</div>
+      <div style="display:flex;gap:12px">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+        <a href="#" class="muted">Shipping</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple cart + lead capture demo (no backend)
+    const cart = [];
+    document.querySelectorAll('[data-add]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const name = btn.getAttribute('data-add');
+        cart.push(name);
+        btn.textContent = 'Added ✓';
+        btn.disabled = true;
+        btn.style.opacity = .7;
+        console.log('Cart:', cart);
+        // Mock remarketing event
+        window.dispatchEvent(new CustomEvent('add_to_cart',{detail:{item:name,t:Date.now()}}));
+        // Visual ring
+        btn.style.boxShadow = 'var(--ring)';
+        setTimeout(()=>btn.style.boxShadow='none',600);
+      })
+    })
+
+    // Lead form – sends as mailto (no server needed)
+    const leadForm = document.getElementById('lead-form');
+    const status = document.getElementById('lead-status');
+    leadForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const data = new FormData(leadForm);
+      const name = encodeURIComponent(data.get('name'));
+      const phone = encodeURIComponent(data.get('phone'));
+      const msg = encodeURIComponent(data.get('msg'));
+      const subject = encodeURIComponent('New Quick Order Request');
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nMessage: ${msg}`);
+      window.location.href = `mailto:support@chronocraft.store?subject=${subject}&body=${body}`;
+      status.textContent = 'Opening email client… If it doesn\'t open, email us at support@chronocraft.store';
+    })
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Basic analytics snippet (console only)
+    (function(){
+      const ev = (type, detail={}) => console.log('[Analytics]', type, detail);
+      ev('page_view');
+      window.addEventListener('add_to_cart', e => ev('add_to_cart', e.detail));
+    })();
+  </script>
+</body>
+</html>
